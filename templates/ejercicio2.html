@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Ejercicio 2 - Login{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Ejercicio 2 – Inicio de sesión</h2>
+  <form method="post" class="form-grid">
+    <label>Usuario
+      <input type="text" name="usuario" maxlength="30" required>
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" maxlength="30" required>
+    </label>
+    <div class="actions">
+      <button class="btn primary" type="submit">Ingresar</button>
+    </div>
+  </form>
+</section>
+
+{% if resultado %}
+  {% if correcto %}
+  <section class="card success">
+    <h3>{{ mensaje }}</h3>
+  </section>
+  {% else %}
+  <section class="card error">
+    <h3>{{ mensaje }}</h3>
+  </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

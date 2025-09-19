@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ejercicio 1 - Pinturas{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Ejercicio 1 – Compra de Pinturas</h2>
+  <form method="post" class="form-grid">
+    <label>Nombre
+      <input type="text" name="nombre" maxlength="60" required>
+    </label>
+    <label>Edad
+      <input type="number" name="edad" min="0" step="1" required>
+    </label>
+    <label>Cantidad de tarros
+      <input type="number" name="tarros" min="1" step="1" required>
+    </label>
+    <div class="actions">
+      <button class="btn primary" type="submit">Calcular</button>
+    </div>
+  </form>
+</section>
+
+{% if resultado %}
+<section class="card success">
+  <h3>Resultados</h3>
+  <table class="tabla">
+    <tr><th>Cliente</th><th>Edad</th><th>Tarros</th><th>Total sin desc.</th><th>Desc.</th><th>Total a pagar</th></tr>
+    <tr>
+      <td>{{ nombre }}</td>
+      <td>{{ edad }}</td>
+      <td>{{ tarros }}</td>
+      <td>${{ "{:,.0f}".format(total_sin_desc) }}</td>
+      <td>{{ desc_pct }}% ( ${{ "{:,.0f}".format(monto_desc) }} )</td>
+      <td><strong>${{ "{:,.0f}".format(total_pagar) }}</strong></td>
+    </tr>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

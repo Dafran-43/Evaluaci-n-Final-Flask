@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Evaluación Final - Flask{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="container">
+    <h1>Evaluación Final – Flask</h1>
+    <nav class="menu">
+      <a class="btn" href="{{ url_for('index') }}">Inicio</a>
+      <a class="btn" href="{{ url_for('ejercicio1') }}">Ejercicio 1</a>
+      <a class="btn" href="{{ url_for('ejercicio2') }}">Ejercicio 2</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for category, message in messages %}
+            <li class="flash {{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <small>Precio por tarro: $9.000. Desactiva debug en producción.</small>
+  </footer>
+</body>
+</html>
